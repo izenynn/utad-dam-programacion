@@ -21,8 +21,10 @@ per activity; here they all live together, and this table is the index.
 
 | Activity | Exercise       | Description                      |
 |----------|----------------|----------------------------------|
-| 1        | `ejercicio01`  | Calculator with interactive menu |
+| 1, 2     | `ejercicio01`  | Calculator with interactive menu |
 |          | `ejercicio02`  | Guess the number with hints      |
+| 3, 4     | `ejercicio03`  | Search and filter an int array   |
+|          | `ejercicio04`  | TODO |
 
 Folder numbering is global and sequential; it does not restart per activity.
 When adding an exercise, add its row under its activity.
