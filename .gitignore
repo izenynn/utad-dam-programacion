@@ -40,8 +40,19 @@ replay_pid*
 .continue/
 .sourcegraph/
 .mcp.json
+.gemini/
+.codex/
+.windsurf/
+.junie/
+.aiassistant/
 
 # AI conversation/context files
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+.github/copilot-instructions.md
+.windsurfrules
 .clinerules
 .cursorrules
 .aiderignore
