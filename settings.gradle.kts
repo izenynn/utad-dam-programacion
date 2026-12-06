@@ -5,7 +5,7 @@
 
 rootProject.name = "programacion"
 
-include("ejercicio01", "ejercicio02", "ejercicio03")
+include("ejercicio01", "ejercicio02", "ejercicio03", "ejercicio04")
 includeBuild("build-logic")
 
 // Not covered by the Gradle docs: IntelliJ does not create run configurations
