@@ -53,10 +53,9 @@ public final class Main {
     }
 
     /**
-     * Asks again, with the same try number, until the guess is GIVE_UP or a
-     * number in range.
+     * Reads a guess, asking again until it's in range or GIVE_UP.
      *
-     * @return the guess, or END_OF_INPUT if the input ended.
+     * @return the guess or END_OF_INPUT.
      */
     private static int readGuess(int currentTry) {
         String prompt = String.format("Intento %d: ", currentTry);
@@ -76,8 +75,9 @@ public final class Main {
     }
 
     /**
-     * @return the integer typed, NOT_A_NUMBER if the text isn't one, or
-     *         END_OF_INPUT if the input ended.
+     * Reads an integer.
+     *
+     * @return the number, NOT_A_NUMBER or END_OF_INPUT.
      */
     private static int readInt(String prompt) {
         String text = IO.readln(prompt);
@@ -92,8 +92,9 @@ public final class Main {
     }
 
     /**
-     * @return true if text is an optional sign and 1 to MAX_DIGITS digits,
-     *         so Integer.parseInt can't fail on it.
+     * Checks if text is an optional sign and 1 to MAX_DIGITS digits.
+     *
+     * @return true if Integer.parseInt can't fail on it.
      */
     private static boolean isInteger(String text) {
         int start = 0;

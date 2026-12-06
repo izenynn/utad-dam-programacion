@@ -31,6 +31,10 @@ public final class Main {
         } while (running);
     }
 
+    private static void quit() {
+        System.out.printf("Gracias por usar la calculadora basica!%n");
+    }
+
     private static void printMenu() {
         System.out.printf("%nCalculadora basica%n");
         for (int i = 0; i < LABELS.length; i++) {
@@ -40,8 +44,9 @@ public final class Main {
     }
 
     /**
-     * @return the integer typed, NOT_A_NUMBER if the text isn't one, or
-     *         END_OF_INPUT if the input ended.
+     * Reads an integer.
+     *
+     * @return the number, NOT_A_NUMBER or END_OF_INPUT.
      */
     private static int readInt(String prompt) {
         String text = IO.readln(prompt);
@@ -56,8 +61,9 @@ public final class Main {
     }
 
     /**
-     * @return true if text is an optional sign and 1 to MAX_DIGITS digits,
-     *         so Integer.parseInt can't fail on it.
+     * Checks if text is an optional sign and 1 to MAX_DIGITS digits.
+     *
+     * @return true if Integer.parseInt can't fail on it.
      */
     private static boolean isInteger(String text) {
         int start = 0;
@@ -79,7 +85,7 @@ public final class Main {
     /**
      * Reads both numbers and prints the result.
      *
-     * @return false if the input ended before both numbers were read.
+     * @return false if the input ended.
      */
     private static boolean tryOperate(char symbol) {
         int lhs = readOperand("Introduce el primer numero: ");
@@ -101,9 +107,9 @@ public final class Main {
     }
 
     /**
-     * Asks again while the text typed isn't an integer.
+     * Reads an integer, asking again until it is one.
      *
-     * @return the integer, or END_OF_INPUT if the input ended.
+     * @return the number or END_OF_INPUT.
      */
     private static int readOperand(String prompt) {
         int number = readInt(prompt);
@@ -116,8 +122,9 @@ public final class Main {
     }
 
     /**
-     * @return the result, or UNDEFINED if the operation isn't defined for
-     *         these operands (division by zero).
+     * Calls the operation for symbol.
+     *
+     * @return the result or UNDEFINED.
      */
     private static long calculate(char symbol, int lhs, int rhs) {
         return switch (symbol) {
@@ -128,11 +135,6 @@ public final class Main {
             default -> UNDEFINED;
         };
     }
-
-    private static void quit() {
-        System.out.printf("Gracias por usar la calculadora basica!%n");
-    }
-
     private static long add(int lhs, int rhs) {
         return (long) lhs + rhs;
     }
