@@ -9,6 +9,7 @@ public final class Main {
     private static final int MAX_DIGITS = 9;
     private static final int NOT_A_NUMBER = Integer.MAX_VALUE;
     private static final int END_OF_INPUT = Integer.MIN_VALUE;
+    private static final long UNDEFINED = Long.MIN_VALUE;
 
     public static void main(String[] args) {
         run();
@@ -25,13 +26,13 @@ public final class Main {
             } else if (option >= 1 && option <= SYMBOLS.length) {
                 running = tryOperate(SYMBOLS[option - 1]);
             } else {
-                System.out.printf("Error: opcion no valida%n");
+                System.out.printf("Opcion no valida%n");
             }
         } while (running);
     }
 
     private static void printMenu() {
-        System.out.printf("Calculadora basica%n");
+        System.out.printf("%nCalculadora basica%n");
         for (int i = 0; i < LABELS.length; i++) {
             System.out.printf("%d. %s%n", i + 1, LABELS[i]);
         }
@@ -55,12 +56,12 @@ public final class Main {
     }
 
     /**
-     * @return true if text is an optional minus sign and 1 to MAX_DIGITS
-     *         digits, so Integer.parseInt can't fail on it.
+     * @return true if text is an optional sign and 1 to MAX_DIGITS digits,
+     *         so Integer.parseInt can't fail on it.
      */
     private static boolean isInteger(String text) {
         int start = 0;
-        if (text.startsWith("-")) {
+        if (text.startsWith("-") || text.startsWith("+")) {
             start = 1;
         }
         int digits = text.length() - start;
@@ -89,11 +90,12 @@ public final class Main {
         if (rhs == END_OF_INPUT) {
             return false;
         }
-        if (symbol == '/' && rhs == 0) {
-            System.out.printf("Error: no se puede dividir entre cero%n");
+        long result = calculate(symbol, lhs, rhs);
+        if (result == UNDEFINED) {
+            System.out.printf("Error: No se puede dividir entre cero%n");
         } else {
             System.out.printf("Resultado: %d %c %d = %d%n", lhs, symbol, rhs,
-                    calculate(symbol, lhs, rhs));
+                    result);
         }
         return true;
     }
@@ -106,24 +108,44 @@ public final class Main {
     private static int readOperand(String prompt) {
         int number = readInt(prompt);
         while (number == NOT_A_NUMBER) {
-            System.out.printf("Error: escribe un entero de hasta %d cifras%n",
-                    MAX_DIGITS);
+            System.out.printf(
+                    "Eso no es un numero entero, intentalo de nuevo%n");
             number = readInt(prompt);
         }
         return number;
     }
 
-    private static int calculate(char symbol, int lhs, int rhs) {
+    /**
+     * @return the result, or UNDEFINED if the operation isn't defined for
+     *         these operands (division by zero).
+     */
+    private static long calculate(char symbol, int lhs, int rhs) {
         return switch (symbol) {
-            case '+' -> lhs + rhs;
-            case '-' -> lhs - rhs;
-            case '*' -> lhs * rhs;
-            case '/' -> lhs / rhs;
-            default -> 0;
+            case '+' -> add(lhs, rhs);
+            case '-' -> subtract(lhs, rhs);
+            case '*' -> multiply(lhs, rhs);
+            case '/' -> divide(lhs, rhs);
+            default -> UNDEFINED;
         };
     }
 
     private static void quit() {
-        System.out.printf("Gracias por usar la calculadora basica!!%n");
+        System.out.printf("Gracias por usar la calculadora basica!%n");
+    }
+
+    private static long add(int lhs, int rhs) {
+        return (long) lhs + rhs;
+    }
+    private static long subtract(int lhs, int rhs) {
+        return (long) lhs - rhs;
+    }
+    private static long multiply(int lhs, int rhs) {
+        return (long) lhs * rhs;
+    }
+    private static long divide(int lhs, int rhs) {
+        if (rhs == 0) {
+            return UNDEFINED;
+        }
+        return lhs / rhs;
     }
 }
